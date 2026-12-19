@@ -25,7 +25,7 @@ bulanan dan tahunan** yang bisa diunduh. Berjalan di **Google Apps Script**, dat
 | **Bagan Akun** | Daftar akun: kode, nama, jenis (Aset · Kewajiban · Modal · Pendapatan · Biaya). Pendapatan & biaya dipakai laba rugi. |
 | **Bahan Baku** | CRUD bahan: satuan, harga beli, stok awal, stok minimum, penyedia. |
 | **Pengguna** *(admin)* | Akun admin dan petugas. |
-| **Pengaturan** *(admin)* | **Umum**, **Tampilan**, **Data & Backup**, **Log aktivitas**, dan **Sawer** (amplop donasi QRIS untuk pengembang). |
+| **Pengaturan** *(admin)* | **Umum**, **Tampilan**, **Data & Backup**, **Log aktivitas**. |
 | **Keluar** | Mengakhiri sesi di perangkat ini. |
 
 **Di HP**: menu atas menjadi tombol **☰**, tabel tampil sebagai kartu per baris, baris jurnal menyesuaikan layar.
@@ -53,21 +53,12 @@ bulanan dan tahunan** yang bisa diunduh. Berjalan di **Google Apps Script**, dat
 | `jurnal_line` | Baris jurnal: akun, debet, keterangan |
 | `mutasi_bahan` | Pembelian / pemakaian / hasil stok opname |
 | `pengguna` | Akun. Sandi disimpan sebagai hash + salt. |
-| `pengaturan` | Nama aplikasi, PB1, tema, id logo, **SAWER (QRIS donasi)** |
+| `pengaturan` | Nama aplikasi, PB1, tema, dan id logo |
 | `media` | Gambar (logo, sampul) base64, dipotong per 45.000 karakter |
 | `log` | Catatan aktivitas pengguna |
 
 > Kelola data **lewat aplikasi**, jangan mengedit spreadsheet langsung. Jangan mengganti nama sheet
 > atau judul kolom. Membuka spreadsheet hanya untuk melihat data tetap aman.
-
-### Sawer / amplop donasi pengembang
-
-Aplikasi ini menyertakan **kotak sawer QRIS (TSAURI DIGITAL)** di dua tempat: **langkah terakhir
-wizard pemasangan** (layar "Siap dipasang") dan **tab Sawer** pada menu Pengaturan.
-
-- **Klik gambar QR** untuk memperbesarnya di modal — lebih mudah discan (bisa pinch/Ctrl+scroll).
-- Ingin mematikannya? Ubah `aktif: false` pada objek `App.sawer` di file `JsHalaman.html`
-  (bagian *SAWER / AMPLOP DONASI*).
 
 ---
 
@@ -115,7 +106,7 @@ Izin yang diminta aplikasi:
 
 ### Langkah 5: Wizard pemasangan
 Buka URL `/exec` tadi. Wizard akan memandu Anda:
-1. **Mulai**: ringkasan fitur + **kotak sawer QRIS** (opsional, untuk mendukung pengembang).
+1. **Mulai**: ringkasan fitur aplikasi.
 2. **Identitas**: nama aplikasi/usaha, lalu pilih *buat spreadsheet baru* (disarankan) atau *pakai spreadsheet kosong*.
 3. **Tampilan**: pilih warna tema dan unggah logo (opsional).
 4. **Akun admin**: nama, username, dan kata sandi (minimal 8 karakter).
@@ -202,7 +193,6 @@ Catatan:
 | "Stok … tidak cukup" saat pemakaian | Stok dihitung dari stok awal + mutasi. Periksa mutasi pemakaian/pembelian sebelumnya, atau perbaiki stok lewat *Stok Opname*. |
 | PB1 tidak muncul di laporan | Pastikan ada **pendapatan** (omzet/jurnal akun Pendapatan) pada periode; persen diatur di Pengaturan › Umum. |
 | Laba rugi terasa tidak cocok | Pastikan semua transaksi pendapatan/biaya tercatat sebagai **jurnal** — omzet harian otomatis, biaya lain lewat Jurnal Baru. |
-| Tab Sawer tidak ada di Pengaturan | Objek `App.sawer` tidak ada atau `aktif: false` di `JsHalaman.html`. |
 | Backup otomatis tidak jalan | Simpan ulang jadwal di Pengaturan › Data & Backup, lalu cek menu **Pemicu** (⏰) di editor. |
 | "Izin ditolak" ketika backup | Deploy ulang dengan manifes terbaru, lalu buka URL dan izinkan akses Drive. |
 | **Izin / permission bermasalah** (galat `access_blocked`, `unauthorized_client`, 403, "Google hasn't verified this app", atau aplikasi berhenti meminta izin) | Lihat langkah **Hapus akses & pasang ulang** di bawah tabel ini. |
